@@ -238,7 +238,77 @@ main{padding:14px 8px;max-width:100%;overflow-x:clip}h1{font-size:21px}.card{pad
 /* summary layout: production plan 2 cols, wonder power shortage 3 cols */
 .metric-wide3{grid-column:span 3}
 @media(max-width:720px){.metric-wide3{grid-column:1/-1}}
-</style></head><body><main><h1>이타카 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="active" data-tab="prod">생산 계산기</button><button data-tab="wonder">불가사의 목표</button><button data-tab="city">도시 관리</button></nav>
+</style><style id="china-ui-parity-20261210">
+/* China-Culture visual measurement parity, 2026-12-10.
+   Keep the civilization's own accent, background, functionality, and data. */
+:root {
+  --ui-parity-accent:var(--blue,var(--primary,#235c86));
+  --ui-parity-line:var(--line,#ccd1d0);
+  --ui-parity-soft:var(--soft,color-mix(in srgb,var(--ui-parity-accent) 9%,white));
+  --ui-parity-input:var(--input-bg,var(--input,#fff4bf));
+  --ui-parity-input-border:var(--input-border,#d7bd64);
+}
+html,body{font-family:Arial,'Malgun Gothic',sans-serif;font-size:16px}
+body main{max-width:1440px;margin-left:auto;margin-right:auto;padding:24px}
+body main>h1{font-size:25px;font-weight:700;line-height:1.25;margin:0 0 12px}
+body main>.legend{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:0 0 16px;font-size:14px;font-weight:400;line-height:1.5}
+body main>.legend .legend-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+body main>.legend .legend-box{display:inline-block;box-sizing:border-box;flex:0 0 13px;width:13px;height:13px;border:1px solid var(--ui-parity-input-border);border-radius:2px;background:var(--ui-parity-input)}
+body main>.tabs{display:flex;gap:6px;margin:16px 0}
+body main>.tabs>button{font-family:inherit;font-size:16px;font-weight:700;line-height:1.35;padding:12px 22px;border-radius:6px 6px 0 0;box-sizing:border-box}
+body main .panel .card{box-sizing:border-box;border-radius:8px;margin:14px 0;padding:18px;min-width:0;scroll-margin-top:70px}
+body main .panel h2{font-family:inherit;font-size:21px;line-height:1.45;font-weight:800;margin:0;padding:10px 15px;border-left:5px solid var(--ui-parity-accent);border-radius:3px;background:var(--ui-parity-soft);color:var(--ui-parity-accent)}
+body main .panel :is(.sectionbar,.section-title-row){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+body main .panel .info-tip{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;vertical-align:middle;width:18px;height:18px;min-width:18px;min-height:18px;max-height:18px;flex:0 0 18px;margin-left:5px;padding:0;border-radius:50%;font-family:inherit;font-size:11px;font-weight:700;line-height:1}
+body main .panel :is(input[type=number],input[type=text],select){font-family:inherit;font-size:16px;box-sizing:border-box;min-height:40px}
+body main .panel input[type=number]{appearance:textfield;-moz-appearance:textfield}
+body main .panel input[type=number]::-webkit-inner-spin-button,
+body main .panel input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+body main .panel .wonder-level-field,
+body main .panel .ui-standard-level-field{display:inline-flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:10px;min-width:0;font-size:16px;font-weight:600;line-height:1.5}
+body main .panel :is(.wonder-level-field,.ui-standard-level-field)>label{font-size:16px;font-weight:600;line-height:1.5;white-space:nowrap}
+body main .panel label.ui-standard-level-field{white-space:nowrap}
+body main .panel .wonder-level-field>.step-wrap,
+body main .panel .ui-standard-level-step{display:flex;align-items:stretch;box-sizing:border-box;width:120px;max-width:120px;min-width:0;flex:0 0 120px;height:40px;min-height:40px;overflow:hidden;background:var(--ui-parity-input);border:1px solid var(--ui-parity-input-border);border-radius:5px}
+body main .panel .ui-standard-level-step>input{display:block;width:100%;height:100%;min-height:0;min-width:0;flex:1 1 auto;margin:0;padding:6px;border:0;border-radius:0;background:transparent;text-align:center;font-size:16px;font-weight:600;color:#171717}
+body main .panel .ui-standard-level-step:focus-within{outline:3px solid #d99035;outline-offset:2px}
+body main .panel .ui-standard-level-step>input:focus-visible{outline:none}
+body main .panel .wonder-level-field>.step-wrap .step-controls,
+body main .panel .ui-standard-step-controls{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;width:28px;flex:0 0 28px;border-left:1px solid var(--ui-parity-input-border)}
+body main .panel .ui-standard-step-btn,
+body main .panel .wonder-level-field>.step-wrap .step-btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:0;height:50%;flex:1 1 50%;padding:0;border:0;border-radius:0;background:#f0e5b5;color:#6b5837;font:normal 11px/1 Arial,sans-serif;cursor:pointer}
+body main .panel .ui-standard-step-btn+.ui-standard-step-btn{border-top:1px solid var(--ui-parity-input-border)}
+body main .panel .ui-standard-step-btn:hover{background:#decc85}
+body main .panel .ui-standard-step-btn:focus-visible{outline:2px solid #d99035;outline-offset:-2px}
+body main .panel .summary .metric{box-sizing:border-box;min-width:0;border-radius:6px;padding:12px 16px;min-height:90px}
+body main .panel .summary .metric>span{font-size:14px;font-weight:400;line-height:1.5;margin-bottom:7px}
+body main .panel .summary .metric strong{font-size:20px;line-height:1.5;font-weight:700}
+@media(min-width:721px){
+ body main .panel :is(#t1,#t2,#t3,#tw,#ts,#ta,#tGoal,#tSleep,#tPower,#tConvert) :is(th,td){height:64px;padding:9px 10px;line-height:1.4}
+ body main .panel :is(#t1,#t2,#t3) th:first-child{width:170px}
+ body main .panel :is(#t1,#t2,#t3) th:nth-child(3){width:125px}
+ body main .panel :is(#t1,#t2,#t3) th:nth-child(5){width:128px}
+}
+@media(max-width:720px){
+ body main{padding:12px 8px}
+ body main>h1{font-size:22px}
+ body main>.tabs{gap:4px;padding-top:6px}
+ body main>.tabs>button{flex:1 1 0;min-width:0;min-height:48px;font-size:14px;line-height:1.4;padding:10px 4px}
+ body main .panel .card{padding:12px;margin:10px 0;scroll-margin-top:72px}
+ body main .panel h2{font-size:18px;padding:8px 10px}
+ body main .panel :is(.sectionbar,.section-title-row){gap:8px;margin-bottom:12px}
+ body main .panel :is(input[type=number],input[type=text],select){min-height:44px}
+ body main .panel .wonder-level-field,
+ body main .panel .ui-standard-level-field{width:100%;justify-content:space-between;gap:10px;font-size:14px}
+ body main .panel :is(.wonder-level-field,.ui-standard-level-field)>label{font-size:14px}
+ body main .panel .wonder-level-field>.step-wrap,
+ body main .panel .ui-standard-level-step{height:44px;min-height:44px}
+ body main .panel .ui-standard-level-step>input{height:100%;min-height:0}
+ body main .panel .wonder-level-field>.step-wrap .step-controls,
+ body main .panel .ui-standard-step-controls{width:32px;flex-basis:32px}
+}
+</style>
+</head><body><main><h1>이타카 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="active" data-tab="prod">생산 계산기</button><button data-tab="wonder">불가사의 목표</button><button data-tab="city">도시 관리</button></nav>
 <section id="prod" class="panel active"><div class="card"><div class="bar"><label class="wide" data-tip-key="불가사의">불가사의 <select id="wonderSelect" aria-label="불가사의 선택"><option value="페넬로페의 난로">페넬로페의 난로</option></select></label><label data-tip-key="보너스 적용 레벨">보너스 적용 레벨 <input id="bonusLv" type="number" min="0" max="50" step="1"></label><label data-tip-key="기본 운영 시간(h)">기본 운영 시간(h) <input id="baseH" type="number" step="any"></label><button class="push" id="prodView">상세 보기</button><button id="save">입력값 저장</button><button id="reset" class="danger">초기화</button><span id="status" role="status" class="status"></span></div><div id="bonusSummary" class="summary"></div></div><div id="productionSections"></div></section>
 <section id="wonder" class="panel"><div class="card"><div class="bar"><label data-tip-key="현재 레벨">현재 레벨 <input id="curLv" type="number" min="0" max="50"></label><label data-tip-key="목표 레벨">목표 레벨 <input id="tgtLv" type="number" min="1" max="50"></label><span class="wonder-context" id="wonderContext"></span><button id="wonderView" class="push">상세 보기</button></div><div id="goalSummary" class="summary"></div></div><div class="card" id="goalCard"><div class="sectionbar"><h2 data-tip-key="목표 달성 현황">목표 달성 현황</h2></div><div id="goalTable" class="wrap"></div></div><div class="card" id="sleepCard"><div class="sectionbar"><h2 data-tip-key="수면 대비 자원 확보">수면 대비 자원 확보</h2></div><div class="bar"><label data-tip-key="수면까지 남은 시간(h)">수면까지 남은 시간(h) <input id="sleepH" type="number" step="any" placeholder="기본"></label><label data-tip-key="수면 중 생산 주기">수면 중 생산 주기 <select id="sleepMode"><option value="long">레벨별 최장</option><option value="30">30분</option><option value="60">1시간</option><option value="120">2시간</option></select></label><label data-tip-key="생산 횟수">생산 횟수 <input id="sleepN" type="number" min="0" step="1"></label></div><div id="sleepTable" class="wrap"></div></div><div class="card" id="powerCard"><div class="sectionbar"><h2 data-tip-key="목표 레벨 생산력 비교">목표 레벨 생산력 비교</h2></div><div class="bar"><label data-tip-key="필요량 환산 기준 주기">필요량 환산 기준 주기 <select id="powerMode"><option value="30">30분</option><option value="60">1시간</option><option value="120">2시간</option></select></label></div><div id="powerTable" class="wrap"></div></div><div class="card" id="conversionCard"><div class="sectionbar"><h2 data-tip-key="생산력 환산표">생산력 환산표</h2></div><div id="convert" class="wrap"></div></div></section>
 <section id="city" class="panel"><div class="card"><div class="bar"><h2 data-tip-key="도시 현황">도시 현황</h2><button class="push" id="cityView">상세 보기</button><button id="cityReset" class="danger">초기화</button></div><h3 data-tip-key="일꾼 현황 · 주택">일꾼 현황 · 주택</h3><div id="workerStatus" class="inline-status"></div><div id="homes" class="wrap"></div><div id="buildingDetails" hidden><div class="city-territory"><div class="sectionbar"><h3 data-tip-key="영토 현황">영토 현황</h3></div><div class="bar territory-controls"><span class="muted territory-base" data-tip-key="기본 일반 영토">일반 영토 기본 9칸</span><label data-tip-key="추가 일반 영토(칸)">추가 일반 영토(칸) <input id="extraPlots" type="number" min="0" step="1"></label><span class="muted territory-base" data-tip-key="기본 해안 영토">해안 영토 기본 2칸</span><label data-tip-key="추가 해안 영토(칸)">추가 해안 영토(칸) <input id="seaExtraPlots" type="number" min="0" step="1"></label></div><div id="territoryBreakdown" class="inline-status territory-breakdown"></div></div><h3 data-tip-key="건물 구성">건물 구성</h3><div id="buildings" class="wrap"></div></div></div><div class="card" id="drachmaCard"><div class="sectionbar"><h2 data-tip-key="드라크마 현황">드라크마 현황</h2></div><div class="wrap"><table class="result-table" id="drachmaTable"><thead><tr><th data-label="현재 보유량" data-help="현재 보유 중인 드라크마입니다.">현재 보유량</th><th>운영 시간(h)</th><th>시간당 생산량</th><th>예상 보유량</th></tr></thead><tbody><tr><td data-label="현재 보유량"><input id="coins" type="number" step="any" aria-label="드라크마 현재 보유량"></td><td data-label="운영 시간(h)"><input id="coinHours" type="number" step="any" placeholder="기본" aria-label="드라크마 운영 시간"></td><td data-label="시간당 생산량"><input id="coinRate" type="number" min="0" step="any" aria-label="드라크마 시간당 생산량"></td><td data-label="예상 보유량" class="calc drachma-result"><b id="coinTotal"></b></td></tr></tbody></table></div></div><div class="card"><div class="sectionbar"><h2 data-tip-key="건물 건설 비용">건물 건설 비용</h2><button id="addConstruction">항목 추가</button></div><div id="construction" class="wrap"></div><p class="costbox">누적 건설 비용 <b id="buildCost"></b></p></div><div class="card"><div class="sectionbar"><h2 data-tip-key="연구">연구</h2><div class="costbox">필요 드라크마 <b id="researchCost"></b></div><button id="researchReset" class="danger">연구 초기화</button></div><div class="bar"><span id="researchSummary" class="muted"></span></div><div class="research-wrap"><div id="tree" class="research-tree"></div></div><div id="researchMobile" class="research-mobile"></div></div></section>
@@ -436,4 +506,65 @@ $('save').onclick=()=>{try{localStorage.setItem(savedKey,JSON.stringify(S));stat
 $('cityReset').onclick=()=>{const z=seed();for(const k of ['homes','manual','coins','coinRate','coinHours','extraPlots','seaExtraPlots','construction','currentTechs','targetTechs'])S[k]=clone(z[k]);setupCity();renderConstruction();renderResearch();recalc();decorateTipLabels();decorateNumbers()};$('addConstruction').onclick=()=>{S.construction.push({building:'Home_Small',cur:0,tgt:1,count:1});renderConstruction()};$('researchReset').onclick=()=>{S.currentTechs=[];S.targetTechs=[];renderResearch();persist()};for(const [btn,key]of [['currentResearch','currentTechs'],['targetResearch','targetTechs']])$(btn).onclick=()=>{const list=S[key],j=list.indexOf(selectedTech);if(j<0)list.push(selectedTech);else list.splice(j,1);renderResearch();persist();$('researchDialog').close()};
 $('wonderSelect').addEventListener('change',e=>{S.wonder=e.target.value;normalize();recalc()});initTermTooltips();normalize();sync();window.ithaca={data:D,get state(){return S},totals,allTotals,consumption,requirements,benchmarkRate,timeToAmount,recalc,normalize,cityResults,unlockedPlots,closure,powerComparison};
 </script><!-- v27: city summary moved into worker and detailed territory sections -->
-<script src="update-check.js?v=20261123"></script></body></html>
+<script src="update-check.js?v=20261123"></script><script id="china-ui-parity-normalizer-20261210">
+/* Match China-Culture's legend and level-input geometry without altering calculations. */
+(function(){
+ 'use strict';
+ function applyChinaMeasurements(){
+  var legend=document.querySelector('main > .legend');
+  if(legend && !legend.querySelector('.legend-box')){
+   legend.innerHTML='<span class="legend-item"><span class="legend-box legend-input" aria-hidden="true"></span>노란 칸에 입력</span>';
+  }
+  ['curLv','tgtLv'].forEach(function(id){
+   var input=document.getElementById(id);
+   if(!input || input.closest('.step-wrap'))return;
+   var label=document.querySelector('label[for="'+id+'"]');
+   var parent=input.parentNode;
+   if(parent && parent.matches && parent.matches('label')){
+    parent.classList.add('ui-standard-level-field');
+   }else if(parent && parent.classList){
+    parent.classList.add('ui-standard-level-field');
+   }
+   input.classList.add('ui-standard-level-input');
+   if(!input.hasAttribute('step'))input.step='1';
+   if(!input.getAttribute('aria-label'))input.setAttribute('aria-label',id==='curLv'?'현재 레벨':'목표 레벨');
+   var wrap=document.createElement('span');
+   wrap.className='step-wrap ui-standard-level-step';
+   var controls=document.createElement('span');
+   controls.className='ui-standard-step-controls';
+   [[1,'▲','늘리기'],[-1,'▼','줄이기']].forEach(function(item){
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='ui-standard-step-btn';
+    btn.dataset.delta=String(item[0]);
+    btn.textContent=item[1];
+    btn.setAttribute('aria-label',(id==='curLv'?'현재 레벨':'목표 레벨')+' '+item[2]);
+    controls.appendChild(btn);
+   });
+   parent.insertBefore(wrap,input);
+   wrap.appendChild(input);
+   wrap.appendChild(controls);
+  });
+ }
+ document.addEventListener('click',function(event){
+  var button=event.target.closest && event.target.closest('.ui-standard-step-btn');
+  if(!button)return;
+  var wrap=button.closest('.ui-standard-level-step');
+  var input=wrap&&wrap.querySelector('input[type="number"]');
+  if(!input || input.disabled)return;
+  var d=Number(button.dataset.delta)||0;
+  try{input.stepUp(d);}catch(e){
+   var v=Number(input.value)||0;
+   var next=v+d;
+   if(input.min!=='')next=Math.max(next,Number(input.min));
+   if(input.max!=='')next=Math.min(next,Number(input.max));
+   input.value=String(next);
+  }
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  input.dispatchEvent(new Event('change',{bubbles:true}));
+ });
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyChinaMeasurements,{once:true});
+ else applyChinaMeasurements();
+})();
+</script>
+</body></html>
