@@ -308,6 +308,33 @@ body main .panel .summary .metric strong{font-size:20px;line-height:1.5;font-wei
  body main .panel .ui-standard-step-controls{width:32px;flex-basis:32px}
 }
 </style>
+<style id="china-ui-followup-20261210">
+/* China-style group separators and single-layer level steppers. */
+:root{--ui-group-divider:#789bc0}
+main .panel table tr.ui-group-divider > :is(td,th){border-top:3px solid var(--ui-group-divider)!important}
+@media(max-width:720px){
+ main .panel table tr.ui-group-divider{border-top:3px solid var(--ui-group-divider)!important}
+ main .panel table tr.ui-group-divider > :is(td,th){border-top-width:1px!important}
+ main .panel table tr.ui-group-divider > :first-child{border-top:3px solid var(--ui-group-divider)!important}
+}
+body main .panel :is(.wonder-level-field,label:has(> .number-step > #curLv),label:has(> .number-step > #tgtLv)) > :is(.number-step,.step-wrap){
+ display:flex!important;align-items:stretch!important;box-sizing:border-box;width:120px!important;max-width:120px!important;min-width:0!important;flex:0 0 120px!important;height:40px!important;min-height:40px!important;overflow:hidden;
+}
+body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > input{
+ width:0!important;min-width:0!important;max-width:none!important;flex:1 1 0%!important;height:100%!important;min-height:0!important;margin:0!important;box-sizing:border-box;
+}
+body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.number-arrows,.step-controls,.ui-standard-step-controls){
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;width:28px!important;min-width:28px!important;flex:0 0 28px!important;height:100%!important;box-sizing:border-box;
+}
+body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.number-arrows,.step-controls,.ui-standard-step-controls) > button{
+ display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0%!important;width:100%!important;height:auto!important;min-height:0!important;min-width:0!important;padding:0!important;margin:0!important;font-size:11px!important;line-height:1!important;white-space:nowrap!important;overflow:hidden;
+}
+@media(max-width:720px){
+ body main .panel :is(.wonder-level-field,label:has(> .number-step > #curLv),label:has(> .number-step > #tgtLv)) > :is(.number-step,.step-wrap){height:44px!important;min-height:44px!important}
+ body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.number-arrows,.step-controls,.ui-standard-step-controls){width:38px!important;min-width:38px!important;flex-basis:38px!important}
+}
+
+</style>
 </head><body><main><h1>이타카 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="active" data-tab="prod">생산 계산기</button><button data-tab="wonder">불가사의 목표</button><button data-tab="city">도시 관리</button></nav>
 <section id="prod" class="panel active"><div class="card"><div class="bar"><label class="wide" data-tip-key="불가사의">불가사의 <select id="wonderSelect" aria-label="불가사의 선택"><option value="페넬로페의 난로">페넬로페의 난로</option></select></label><label data-tip-key="보너스 적용 레벨">보너스 적용 레벨 <input id="bonusLv" type="number" min="0" max="50" step="1"></label><label data-tip-key="기본 운영 시간(h)">기본 운영 시간(h) <input id="baseH" type="number" step="any"></label><button class="push" id="prodView">상세 보기</button><button id="save">입력값 저장</button><button id="reset" class="danger">초기화</button><span id="status" role="status" class="status"></span></div><div id="bonusSummary" class="summary"></div></div><div id="productionSections"></div></section>
 <section id="wonder" class="panel"><div class="card"><div class="bar"><label data-tip-key="현재 레벨">현재 레벨 <input id="curLv" type="number" min="0" max="50"></label><label data-tip-key="목표 레벨">목표 레벨 <input id="tgtLv" type="number" min="1" max="50"></label><span class="wonder-context" id="wonderContext"></span><button id="wonderView" class="push">상세 보기</button></div><div id="goalSummary" class="summary"></div></div><div class="card" id="goalCard"><div class="sectionbar"><h2 data-tip-key="목표 달성 현황">목표 달성 현황</h2></div><div id="goalTable" class="wrap"></div></div><div class="card" id="sleepCard"><div class="sectionbar"><h2 data-tip-key="수면 대비 자원 확보">수면 대비 자원 확보</h2></div><div class="bar"><label data-tip-key="수면까지 남은 시간(h)">수면까지 남은 시간(h) <input id="sleepH" type="number" step="any" placeholder="기본"></label><label data-tip-key="수면 중 생산 주기">수면 중 생산 주기 <select id="sleepMode"><option value="long">레벨별 최장</option><option value="30">30분</option><option value="60">1시간</option><option value="120">2시간</option></select></label><label data-tip-key="생산 횟수">생산 횟수 <input id="sleepN" type="number" min="0" step="1"></label></div><div id="sleepTable" class="wrap"></div></div><div class="card" id="powerCard"><div class="sectionbar"><h2 data-tip-key="목표 레벨 생산력 비교">목표 레벨 생산력 비교</h2></div><div class="bar"><label data-tip-key="필요량 환산 기준 주기">필요량 환산 기준 주기 <select id="powerMode"><option value="30">30분</option><option value="60">1시간</option><option value="120">2시간</option></select></label></div><div id="powerTable" class="wrap"></div></div><div class="card" id="conversionCard"><div class="sectionbar"><h2 data-tip-key="생산력 환산표">생산력 환산표</h2></div><div id="convert" class="wrap"></div></div></section>
@@ -517,7 +544,7 @@ $('wonderSelect').addEventListener('change',e=>{S.wonder=e.target.value;normaliz
   }
   ['curLv','tgtLv'].forEach(function(id){
    var input=document.getElementById(id);
-   if(!input || input.closest('.step-wrap'))return;
+   if(!input || input.closest('.step-wrap,.number-step'))return;
    var label=document.querySelector('label[for="'+id+'"]');
    var parent=input.parentNode;
    if(parent && parent.matches && parent.matches('label')){
@@ -565,6 +592,38 @@ $('wonderSelect').addEventListener('change',e=>{S.wonder=e.target.value;normaliz
  });
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyChinaMeasurements,{once:true});
  else applyChinaMeasurements();
+})();
+</script>
+<script id="china-ui-group-dividers-20261210">
+(function(){
+ 'use strict';
+ const groups=[["올리브","포도","문어","매스틱"],["올리브유","라에르테스 포도주","말린 문어"],["귀향의 성유","귀향의 포도주","귀향의 연회"]];
+ const normalized=x=>String(x).replace(/\s+/g,'').trim();
+ const stages=new Map(groups.flatMap((group,index)=>group.map(name=>[normalized(name),index])));
+ const scope=':is(#tSleep,#tPower,#tConvert,#ts,#ta,#tc,#tw,#tGoal,#goalTable,#sleepTable,#powerTable,#convert)';
+ function mark(){
+  document.querySelectorAll(scope).forEach(root=>{
+   const tables=root.matches('table')?[root]:Array.from(root.querySelectorAll('table'));
+   for(const table of tables)for(const body of table.tBodies){
+    let last=null;
+    for(const row of body.rows){
+     if(row.classList.contains('conversion-continuation'))continue;
+     const cell=row.cells[0];if(!cell)continue;
+     const label=normalized(cell.textContent);
+     const stage=stages.get(label);
+     if(stage===undefined)continue;
+     row.classList.toggle('ui-group-divider',last!==null&&last!==stage);
+     last=stage;
+    }
+   }
+  });
+ }
+ function init(){
+  mark();
+  const root=document.querySelector('#panel-wonder,#wonder');
+  if(root)new MutationObserver(mark).observe(root,{childList:true,subtree:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 </body></html>
